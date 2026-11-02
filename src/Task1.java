@@ -9,10 +9,11 @@ public class Task1 {
 
         if (scanner.hasNextDouble()) {
             double x = scanner.nextDouble();
-            double y = 3 * Math.pow(x, 6) - 6 * Math.pow(x, 2) - 5;
+            int y = (int)(3 * Math.pow(x, 6) - 6 * Math.pow(x, 2) - 5);
             System.out.println("Результат: y = " + y);
         } else {
             System.out.println("Ошибка: введено некорректное число для x.");
         }
+        long x = 8990000098766l;
     }
 }
