@@ -4,7 +4,6 @@ import java.util.Scanner;
 
 public class prac3_5 {
     private static final Scanner SCANNER = new Scanner(System.in);
-    private static final double[] PARAMETERS = new double[2];
 
     public static void main(String[] args) {
         while (true) {
@@ -49,53 +48,28 @@ public class prac3_5 {
     private static void printDeveloperInfo() {
         System.out.println();
         System.out.println("=== Информация о разработчике ===");
-        System.out.println("Разработчик: студент группы Java_base");
-        System.out.println("Лабораторная работа 2, практическое задание 3");
+        System.out.println("Разработчик: я");
+        System.out.println("Лабораторная работа 2, задание 5");
     }
 
     private static void performCalculation() {
         System.out.println();
         System.out.println("=== Расчет кинетической энергии ===");
 
-        if (!inputParameters()) {
+        Double mass = readNonNegativeDouble("Введите массу объекта (кг, m >= 0): ");
+        if (mass == null) {
             System.out.println("Расчет отменен.");
             return;
         }
 
-        double energy = calculateEnergy(PARAMETERS);
-        printResult(PARAMETERS, energy);
-    }
-
-    private static boolean inputParameters() {
-        Double mass = readNonNegativeDouble("Введите массу объекта (кг, m >= 0): ");
-        if (mass == null) {
-            return false;
-        }
-
         Double velocity = readNonNegativeDouble("Введите скорость объекта (м/с, v >= 0): ");
         if (velocity == null) {
-            return false;
+            System.out.println("Расчет отменен.");
+            return;
         }
 
-        PARAMETERS[0] = mass;
-        PARAMETERS[1] = velocity;
-        return validateParameters(PARAMETERS);
-    }
-
-    private static boolean validateParameters(double[] parameters) {
-        if (parameters.length != 2) {
-            System.out.println("Ошибка: ожидалось два параметра расчета.");
-            return false;
-        }
-        if (parameters[0] < 0) {
-            System.out.println("Ошибка: масса не может быть отрицательной.");
-            return false;
-        }
-        if (parameters[1] < 0) {
-            System.out.println("Ошибка: скорость не может быть отрицательной.");
-            return false;
-        }
-        return true;
+        double energy = calculateEnergy(mass, velocity);
+        printResult(mass, velocity, energy);
     }
 
     private static Double readNonNegativeDouble(String prompt) {
@@ -123,17 +97,15 @@ public class prac3_5 {
         }
     }
 
-    private static double calculateEnergy(double[] parameters) {
-        double mass = parameters[0];
-        double velocity = parameters[1];
+    private static double calculateEnergy(double mass, double velocity) {
         return mass * velocity * velocity / 2.0;
     }
 
-    private static void printResult(double[] parameters, double energy) {
+    private static void printResult(double mass, double velocity, double energy) {
         System.out.println();
         System.out.println("=== Результаты расчета ===");
-        System.out.println("Масса: " + parameters[0] + " кг");
-        System.out.println("Скорость: " + parameters[1] + " м/с");
+        System.out.println("Масса: " + mass + " кг");
+        System.out.println("Скорость: " + velocity + " м/с");
         System.out.printf("Кинетическая энергия: %.2f Дж%n", energy);
     }
 }
